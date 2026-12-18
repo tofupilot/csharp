@@ -17,22 +17,40 @@ namespace TofuPilot.Models.Requests
     public class PhaseGetDataSeries
     {
 
+        /// <summary>
+        /// Array of numeric data points for this axis.
+        /// </summary>
         [JsonPropertyName("data")]
         public List<double> Data { get; set; } = default!;
 
+        /// <summary>
+        /// Units of this axis.
+        /// </summary>
         [JsonPropertyName("units")]
         [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
         public string? Units { get; set; }
 
+        /// <summary>
+        /// Name of this axis.
+        /// </summary>
         [JsonPropertyName("name")]
         public string? Name { get; set; } = null;
 
+        /// <summary>
+        /// Description of this axis.
+        /// </summary>
         [JsonPropertyName("description")]
         public string? Description { get; set; } = null;
 
+        /// <summary>
+        /// Validators for this axis.
+        /// </summary>
         [JsonPropertyName("validators")]
         public List<PhaseGetDataSeriesValidators>? Validators { get; set; } = null;
 
+        /// <summary>
+        /// Aggregations computed over this axis.
+        /// </summary>
         [JsonPropertyName("aggregations")]
         public List<PhaseGetDataSeriesAggregations>? Aggregations { get; set; } = null;
     }

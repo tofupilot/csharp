@@ -12,6 +12,7 @@ namespace TofuPilot.Models.Requests
     using System.Text.Json.Serialization;
     using global::TofuPilot.Models.Requests;
     using global::TofuPilot.Utils;
+    using System;
     using System.Collections.Generic;
     
     public class RunGetMeasurements
@@ -61,8 +62,21 @@ namespace TofuPilot.Models.Requests
         public object? MeasuredValue { get; set; }
 
         /// <summary>
-        /// Multi-dimensional measurement data series.
+        /// X axis of a multi-dimensional measurement. Null when it was created without one: its points are then read by index. Absent on other measurements.
         /// </summary>
+        [JsonPropertyName("x_axis")]
+        public RunGetXAxis? XAxis { get; set; } = null;
+
+        /// <summary>
+        /// Y axis series of a multi-dimensional measurement, in the order they were sent. Absent on other measurements.
+        /// </summary>
+        [JsonPropertyName("y_axis")]
+        public List<RunGetYAxis>? YAxis { get; set; }
+
+        /// <summary>
+        /// Use x_axis and y_axis instead. The same series as one list: the X axis first when there is one, then the Y series.
+        /// </summary>
+        [Obsolete("This field will be removed in a future release, please migrate away from it as soon as possible")]
         [JsonPropertyName("data_series")]
         public List<RunGetDataSeries>? DataSeries { get; set; }
     }
